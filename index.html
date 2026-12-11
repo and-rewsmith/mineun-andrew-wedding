@@ -37,7 +37,8 @@
 html{scroll-padding-top:calc(var(--hdrH,64px) + 14px);background:var(--paper)}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 
-body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 Jost,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 Jost,"Helvetica Neue",Arial,sans-serif}
+main,#site>footer{overflow-x:clip;animation:fadein .6s ease}
 html[lang=ko] body{word-break:keep-all}
 a{color:inherit}
 .pad{padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
@@ -58,7 +59,7 @@ a{color:inherit}
 .lang:hover{transform:translateY(-2px)}
 .lang:focus-visible{outline:2px solid var(--coral);outline-offset:6px}
 #site[hidden]{display:none}
-#site{animation:fadein .6s ease;display:flex;flex-direction:column;min-height:100svh;padding-top:var(--hdrH,64px);box-sizing:border-box}
+#site{display:flex;flex-direction:column;min-height:100svh;padding-top:var(--hdrH,64px);box-sizing:border-box}
 main{flex:1 0 auto;display:flex;flex-direction:column}
 main>.view{flex:0 0 auto}
 main>.qs{flex:1 0 auto}
@@ -208,7 +209,6 @@ html[lang=ko] .lb figcaption{font-family:var(--kB),sans-serif}
 @keyframes fadein{from{opacity:0}to{opacity:1}}
 
 /* nav */
-header::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:100vh;background:var(--paper);pointer-events:none}
 header{position:fixed;top:0;left:0;right:0;z-index:5;background:var(--paper);padding-top:12px;padding-bottom:2px;box-shadow:0 1px 0 #1d191612}
 nav{display:flex;align-items:center;gap:8px 24px}
 .mark{font:400 30px/1 "Nanum Brush Script",cursive;text-decoration:none;padding:6px 0;flex:none}
@@ -281,7 +281,7 @@ footer b{font:400 28px/1 "Nanum Brush Script",cursive;color:var(--ink)}
 @keyframes bob{from{transform:translateY(0)}to{transform:translateY(-3px)}}
 .ltr{display:inline-block}
 .wd{white-space:nowrap}
-@media (prefers-reduced-motion:reduce){.gate,#site,.lang{transition:none;animation:none}.flap{animation:none}}
+@media (prefers-reduced-motion:reduce){.gate,#site,main,#site>footer,.lang{transition:none;animation:none}.flap{animation:none}}
 
 /* below about 1000px: the menu becomes one row that scrolls sideways */
 @media (max-width:1000px){
@@ -821,7 +821,8 @@ html[lang=ko] .unit span,html[lang=ko] nav li a{font-family:Jost,var(--kB),sans-
  // the top bar is fixed; reserve its height at the top of the page
  {
   const hd = document.querySelector('header');
-  const fit = () => document.documentElement.style.setProperty('--hdrH', hd.offsetHeight + 'px');
+  let last = 0;
+  const fit = () => { const h = hd.offsetHeight; if (h && h !== last) { last = h; document.documentElement.style.setProperty('--hdrH', h + 'px'); } };
   new ResizeObserver(fit).observe(hd);
   fit();
  }
@@ -1332,6 +1333,7 @@ html[lang=ko] .unit span,html[lang=ko] nav li a{font-family:Jost,var(--kB),sans-
  for (const b of gate.querySelectorAll('[data-pick]')) b.addEventListener('click', () => {
   setLang(b.dataset.pick);
   site.hidden = false;
+  requestAnimationFrame(() => dispatchEvent(new Event('sitevisible')));
   gate.classList.add('out');
   setTimeout(() => { gate.remove(); window.startPet(); }, 600);
  });
@@ -1385,8 +1387,9 @@ html[lang=ko] .unit span,html[lang=ko] nav li a{font-family:Jost,var(--kB),sans-
  };
  addEventListener('scroll', spy, {passive: true});
  addEventListener('hashchange', spy);
- // also when the page first appears after the language choice, and whenever its size changes
- new ResizeObserver(spy).observe(document.getElementById('site'));
+ // also when the window changes size, and once the page appears after the language choice
+ addEventListener('resize', spy);
+ addEventListener('sitevisible', spy);
 
  let sh = '';
  const shoreInk = ['#5f8f8a', '#8fb0ab', '#a9c4bd', '#7f989e'];
