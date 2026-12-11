@@ -262,7 +262,8 @@ footer b{font:400 28px/1 "Nanum Brush Script",cursive;color:var(--ink)}
 .egg:focus-visible{outline:2px solid var(--coral);outline-offset:2px}
 
 /* roaming Huchu */
-#pet{position:fixed;left:0;top:0;z-index:20;width:clamp(68px,7vw,96px);pointer-events:none;will-change:transform}
+#petStage{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:20}
+#pet{position:absolute;left:0;top:0;width:clamp(68px,7vw,96px);pointer-events:none;will-change:transform}
 #pet[hidden]{display:none}
 #pet .sprite{display:block;width:100%;height:auto;overflow:visible}
 #pet .sprite.left{transform:scaleX(-1)}
@@ -724,7 +725,7 @@ html[lang=ko] .unit span,html[lang=ko] nav li a{font-family:Jost,var(--kB),sans-
 </footer>
 </div>
 
-<div id="pet" aria-hidden="true" hidden><p class="say"></p><svg class="sprite" viewBox="0 0 124 84">
+<div id="petStage" aria-hidden="true"><div id="pet" aria-hidden="true" hidden><p class="say"></p><svg class="sprite" viewBox="0 0 124 84">
  <defs><linearGradient id="pFur" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b98c5c"/><stop offset=".6" stop-color="#cfa676"/><stop offset="1" stop-color="#e2c79c"/></linearGradient>
  <radialGradient id="pMask" cx=".62" cy=".6" r=".55"><stop offset="0" stop-color="#2c1d15"/><stop offset=".7" stop-color="#3e2a1e" stop-opacity=".9"/><stop offset="1" stop-color="#3e2a1e" stop-opacity="0"/></radialGradient></defs>
  <path class="leg lb2" d="M38 50 L46 50 L45 80 C45 82 39 82 39 80Z" fill="#2a1c15"/><path class="leg lf2" d="M82 50 L90 50 L89 80 C89 82 83 82 83 80Z" fill="#2a1c15"/>
@@ -735,7 +736,7 @@ html[lang=ko] .unit span,html[lang=ko] nav li a{font-family:Jost,var(--kB),sans-
   <g><circle cx="103" cy="28" r="4.6" fill="#a8d0e2" stroke="#1d1410" stroke-width=".8"/><circle cx="103.6" cy="28.2" r="3" fill="#1f140e"/><circle cx="104.6" cy="27" r="1" fill="#fff"/></g>
   <path d="M113 33 L116 33 L114.6 35.5Z" fill="#120d0a"/><g stroke="#fbf6ec" stroke-width=".6" opacity=".85"><path d="M112 37 L124 35"/><path d="M112 38 L123 40"/></g>
   <path d="M86 39 C90 45 96 46 101 44" stroke="#17110d" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="93" cy="47" r="2.6" fill="#d3ad55" stroke="#7d5f1a" stroke-width=".6"/></g>
-</svg></div>
+</svg></div></div>
 <script>
 {
  let s = 11;
